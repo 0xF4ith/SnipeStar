@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.png" width="420" alt="SnipeStar"></p>
 
-# SnipeStar
+# SnipeStar v3
 
 **Every coin is a heist. Most of them are traps.**
 
@@ -8,67 +8,93 @@ SnipeStar is a GTA-coin sniper for Solana memecoins with a heist crew inside. Si
 
 > **This is a DEMO.** The coin names and pictures are real pump.fun coins, but every price, listing and trade here is simulated. The decision logic is real code and runs on that simulated market. No wallet, no keys, no real trades.
 
-![SnipeStar](docs/gifs/night.gif)
+![SnipeStar v3](docs/gifs/hero.gif)
 
-**[Watch the video](docs/demo.mp4)** · [Run it](#run-it) · [The prompt](#the-prompt) · [The crew](#the-crew) · [Wanted level](#wanted-level) · [The logic](#the-logic) · [The demo night](#the-demo-night)
+**[Watch the video](docs/demo.mp4)** · [Run it](#run-it) · [The desk](#the-desk) · [The prompt](#the-prompt) · [The crew](#the-crew) · [Wanted level](#wanted-level) · [The logic](#the-logic) · [The demo night](#the-demo-night)
 
 ---
 
+## What's new in v3
+
+v3 moves the crew from the phone to a full desktop heist desk:
+
+- **The Nest.** Every new GTA pair streams in on the left. Neon tendrils reach out from the crew's helmet to the coin being cased, and it comes back **SNIPED**, **BUSTED** or **SKIP**, with a live **MATCH FOUND** / **BUSTED** tag and the current move typed out in the header.
+- **Dashboard cards.** Overview donut (balance split across the coins and cash), profit and loss for the last 1, 3 and 6 hours and the whole night, and the active crew with live counters.
+- **Price viewer.** The focus coin with price, volume, two moving averages, RSI and MACD, every buy and exit marked on the chart, and the open / close position buttons lighting up as the crew moves.
+- **Trade info.** The stop loss and take profit of the open job, its wanted stars and score, and the order buttons.
+- **A console and a status bar** that track the night from start to close.
+
+The iPhone version from v2 is still here: open `phone.html`.
+
+![The desk](docs/gifs/desk.gif)
+
 ## The demo night
 
-`$184.60 → $2,361.08` between 20:41 and 06:17, with one prompt and zero clicks.
+`$127.30 → $1,948.62` between 22:14 and 06:52, with one prompt and zero clicks.
 
 | | |
 |---|---|
-| Jobs | 54 |
-| Mission passed / wasted | 44 / 10 |
+| Jobs | 56 |
+| Mission passed / wasted | 44 / 12 |
 | Rugs busted before buying | 38 |
-| Double orders killed | 19 |
-| 2× / 5× / 10× | 23:23 / 01:08 / 03:14 |
-| Best job | $MANATEES +37.3% → +$204.21 at 03:15 |
-| Worst job | $Vicewire stop hit → -$73.54 at 03:21 (the crew kept going) |
-| Max drawdown | 11.3% |
+| Double orders killed | 17 |
+| 2× / 5× / 10× | 00:35 / 02:35 / 03:45 |
+| Best job | $MANATEES +31.5% → +$155.55 at 04:43 |
+| Worst job | $heist → -$57.71, closed at the 06:52 session end |
+| Max drawdown | 10.2% |
 
 | Coin | Jobs | Passed | P/L |
 |---|---|---|---|
-| $Vicewire | 17 | 15 | +$735.13 |
-| $MANATEES | 9 | 7 | +$663.75 |
-| $VICE | 11 | 9 | +$349.18 |
-| $heist | 11 | 8 | +$320.98 |
-| $SUNSET6 | 6 | 5 | +$107.44 |
+| $Vicewire | 17 | 15 | +$686.45 |
+| $MANATEES | 11 | 7 | +$582.85 |
+| $VICE | 10 | 8 | +$250.93 |
+| $heist | 8 | 6 | +$152.34 |
+| $SUNSET6 | 10 | 8 | +$148.75 |
 
 ![End of the night](docs/end.jpg)
 
 ## Run it
 
-**In the browser.** Open `index.html`. The night plays on a phone; click the phone to replay.
+**The desk, in the browser.** Open `index.html`. The night plays on its own; click to replay.
+
+**The phone version.** Open `phone.html` (the v2 night: $184.60 → $2,361.08).
 
 **In the terminal.** Needs Node 18+, nothing to install.
 
 ```bash
 git clone https://github.com/0xF4ith/SnipeStar.git
 cd SnipeStar
-node sim.js              # the demo night: seed 5, $184.60
+node sim.js              # the demo night: seed 11, $127.30
 node sim.js 9 300        # another night: seed 9, $300
 node sim.js 3 1000       # seed 3, $1,000
 ```
 
 It prints every snipe, mission passed, wasted, busted rug and killed double order, then the final count.
 
+## The desk
+
+![Cards](docs/gifs/cards.gif)
+
+![The Nest](docs/gifs/nest.gif)
+
+The Nest is where the crew works. New GTA pairs land on the left with their wanted stars and market cap. The crew reaches out to the newest ones, cases them, and tags them: **SNIPED** if all six checks pass and the score clears 70, **BUSTED** if a check fails, **SKIP** if the edge isn't there.
+
+![Price viewer](docs/gifs/chart.gif)
+
 ## The prompt
 
 ```
-5 solana memecoins tonight, gta narrative only. $184.60. max 3 at once.
+5 solana memecoins tonight, gta narrative only. max 3 at once.
 case every coin before a buy: mint, LP, dev, holders, who funded them.
 score under 70 = skip. slip over 2% = skip. TP + stop on every fill.
-log every job with a reason. flat at 06:17. no withdrawals.
+log every job with a reason. flat by morning. no withdrawals.
 ```
 
 That's the whole setup. Claude reads it and puts the crew together.
 
 ## The crew
 
-![Crew](docs/gifs/crew.gif)
+![Crew](docs/gifs/phone/crew.gif)
 
 Claude doesn't pull the job alone. It's the boss: it builds one specialist per role and makes the call.
 
@@ -85,7 +111,7 @@ The heist bar shows where the current job is: **SETUP** (casing the coin) → **
 
 ## Wanted level
 
-![Radar](docs/gifs/radar.gif)
+![Radar](docs/gifs/phone/radar.gif)
 
 Every coin gets 0-5 wanted stars before the crew touches it. More stars, more heat.
 
@@ -102,9 +128,9 @@ The checks on the target card, all six have to pass:
 mint off  ·  LP locked  ·  dev ≤ 5%  ·  no shared funders  ·  score ≥ 70  ·  slip ≤ 2%
 ```
 
-The minimap shows the night live: GTA coins as mission markers with their picture, busted rugs as red ✕, whales as blue dots, Claude as the arrow in the middle.
+On the phone version, the minimap shows the night live: GTA coins as mission markers with their picture, busted rugs as red ✕, whales as blue dots, Claude as the arrow in the middle.
 
-![Busted](docs/gifs/busted.gif)
+![Busted](docs/gifs/phone/busted.gif)
 
 ## The logic
 
@@ -138,16 +164,16 @@ T₄ is the Student-t CDF with 4 degrees of freedom: fat tails, because memecoin
 
 **5. Size.** 20% of the wallet plus more the bigger the edge, capped at 31%. Max 3 jobs at once, and 10% of cash always stays locked.
 
-**6. Exit.** Take profit, stop, a 45-minute time stop if nothing happens, or the 06:17 close.
+**6. Exit.** Take profit, stop, a 45-minute time stop if nothing happens, or the 06:52 close.
 
 **7. No double jobs.** A second buy signal on a coin that's already open gets killed before it costs anything.
 
-![Mission passed](docs/gifs/passed.gif)
-![Wasted](docs/gifs/wasted.gif)
+![Mission passed](docs/gifs/phone/passed.gif)
+![Wasted](docs/gifs/phone/wasted.gif)
 
 ## The mission log
 
-![Mission log](docs/gifs/log.gif)
+![Mission log](docs/gifs/phone/log.gif)
 
 Every job gets a line and a reason: **SPOTTED**, **SNIPED** (with score, size and edge), **MISSION PASSED** (take profit), **WASTED** (stop hit), **BUSTED** (and which check failed). In the morning you read the whole night.
 
@@ -168,11 +194,12 @@ Their prices in the demo are simulated and say nothing about the real coins. $SU
 
 | File | What it is |
 |---|---|
-| `index.html` | the app on a phone, opens in any browser |
+| `index.html` | v3, the heist desk, opens in any browser |
+| `phone.html` | v2, the crew on a phone |
 | `engine.js` | the market sim + all the crew logic (same file runs in the browser and in Node) |
 | `sim.js` | runs a night in your terminal |
-| `assets/` | logo, app icon, coin pictures |
-| `docs/` | video, GIFs, screenshots |
+| `assets/` | logo, helmet, app icon, coin pictures |
+| `docs/` | videos, GIFs, screenshots (`docs/gifs/phone/` and `*_phone` are v2) |
 
 ## Notes
 

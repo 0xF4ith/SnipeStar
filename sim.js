@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // SnipeStar — run the demo night in your terminal.
-// usage: node sim.js [seed] [bankroll]     e.g. node sim.js 5 184.60
+// usage: node sim.js [seed] [bankroll]     e.g. node sim.js 11 127.30
 const SW = require('./engine.js');
-const seed = +(process.argv[2] || 5), bank = +(process.argv[3] || SW.RULES.bankroll);
+const seed = +(process.argv[2] || 11), bank = +(process.argv[3] || SW.RULES.bankroll);
 SW.RULES.bankroll = bank;
 const st = SW.run(seed);
 const S0 = SW.SESSION.start;

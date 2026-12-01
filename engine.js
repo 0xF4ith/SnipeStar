@@ -1,9 +1,9 @@
-// SnipeStar — demo engine. GTA-coin sniper + heist crew. Deterministic: same seed, same night.
+// SnipeStar v3 — demo engine. GTA-coin sniper + heist crew. Deterministic: same seed, same night.
 // Market is simulated (DEMO). The decision logic is real and runs on it.
 (function (root) {
-  const SESSION = { start: 20 * 60 + 41, minutes: 576 }; // 20:41 -> 06:17
+  const SESSION = { start: 22 * 60 + 14, minutes: 518 }; // 22:14 -> 06:52
   const RULES = {
-    bankroll: 184.60, maxOpen: 3, cashLock: 0.1, fee: 0.014756633967526257, edgeMin: 0.03, H: 30,
+    bankroll: 127.30, maxOpen: 3, cashLock: 0.1, fee: 0.020368308091549648, edgeMin: 0.03, H: 30,
     har: { b0: 0, b1: 0.35, b5: 0.35, b15: 0.3 }, nu: 4, tpK: 1.5, slK: 0.7,
     tpMin: 0.08, tpMax: 0.6, slMin: 0.05, slMax: 0.22, timeStop: 45, cooldown: 4,
   };
@@ -37,7 +37,7 @@
   function ibeta(a, b, x) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x)); return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b; }
   function tcdf(t, nu) { const x = nu / (nu + t * t), p = 0.5 * ibeta(nu / 2, 0.5, x); return t > 0 ? 1 - p : p; }
 
-  let PUMPX = 1.8, DUMPX = 1.6;
+  let PUMPX = 2.0, DUMPX = 1.6;
   function buildMarket(seed) {
     const r = rng(seed);
     return COINS.map((c) => {
@@ -57,7 +57,7 @@
     });
   }
 
-  function run(seed = 5) {
+  function run(seed = 11) {
     const mk = buildMarket(seed), r = rng(seed * 7 + 1), R = RULES;
     const st = { cash: R.bankroll, pos: [], trades: [], feed: [], equity: [], decisions: [], blocked: 0, dupes: 0, wins: 0, losses: 0, vault: [], agents: {}, perCoin: {}, scams: [] };
     mk.forEach((c) => (st.perCoin[c.sym] = { trades: 0, pnl: 0, wins: 0, status: c.list > 0 ? 'soon' : 'live', cool: -99 }));
@@ -153,7 +153,7 @@
       st.equity.push({ m, eq, open: st.pos.map((p) => ({ ...p })) });
       // snapshot per minute: positions and cash
     }
-    log(SESSION.minutes, 'end', `Reconciled at 06:17 · flat`, {});
+    log(SESSION.minutes, 'end', `Reconciled at 06:52 · flat`, {});
     st.final = st.cash; st.mk = mk;
     return st;
   }
